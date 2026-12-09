@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spider For Games | بيع وشراء وتصليح أجهزة الألعاب في عمّان</title>
+<meta name="description" content="Spider For Games في عمّان: بلايستيشن وإكس بوكس ونينتندو جديد ومستعمل، احسب سعر جهازك القديم، احجز تصليح وتابع جهازك من تلفونك.">
+<meta property="og:title" content="Spider For Games، عمّان">
+<meta property="og:description" content="بيع وشراء وتصليح أجهزة الألعاب. احسب سعر جهازك واحجز تصليح من تلفونك.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23120B2E'/%3E%3Cellipse cx='32' cy='35' rx='9' ry='11' fill='%23FF2E4D'/%3E%3Ccircle cx='32' cy='22' r='6' fill='%23FF2E4D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Changa:wght@500;700;800&family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE   loud, playful neighbourhood games shop that knows its stuff
+IDEA    the site behaves like a game menu: HUD stats, a trade-in "score", a level bar for repairs
+PICTURE a big glowing gamepad caught in a spider web, the shop's spider dropping on a thread
+COLOUR  night violet ground, spider red lead, controller-LED cyan support, gold for highlights
+TYPE    Changa 800 display (squared, HUD-like Arabic), Readex Pro text
+*/
+:root{
+  --bg:#120B2E; --bg2:#1C1245; --bg3:#271A5C; --line:#3A2C7A;
+  --ink:#F4F1FF; --mute:#A9A1D6; --red:#FF2E4D; --cyan:#22E1FF; --gold:#FFC93C;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:"Readex Pro",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:clip;text-wrap:pretty}
+h1,h2,h3{font-family:"Changa","Readex Pro",sans-serif;font-weight:800;line-height:1.08;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.num{font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(900px 600px at 15% 10%,rgba(255,46,77,.18),transparent 60%),
+  radial-gradient(800px 600px at 90% 40%,rgba(34,225,255,.12),transparent 60%),var(--bg)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.3;
+  background-image:linear-gradient(rgba(169,161,214,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(169,161,214,.08) 1px,transparent 1px);background-size:48px 48px;
+  -webkit-mask-image:linear-gradient(#000,transparent 70%);mask-image:linear-gradient(#000,transparent 70%)}
+
+.demo{background:var(--gold);color:var(--bg);font-size:.85rem;font-weight:500;text-align:center;padding:7px 14px}
+
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(18,11,46,.72);border-bottom:1px solid rgba(58,44,122,.6)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Changa";font-weight:800;font-size:1.45rem}
+.brand svg{width:40px;height:40px;flex:none}
+.links{display:flex;gap:26px}
+.links a{text-decoration:none;color:var(--mute);font-weight:500;transition:color .15s}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:14px;border:0;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;transition:transform .15s ease,box-shadow .2s ease,background-color .15s,color .15s}
+.btn:active{transform:scale(.96)}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 10px 30px -8px rgba(255,46,77,.7),inset 0 -3px 0 rgba(0,0,0,.2)}
+.btn-red:hover{box-shadow:0 14px 40px -6px rgba(255,46,77,.95),inset 0 -3px 0 rgba(0,0,0,.2)}
+.btn-line{background:rgba(255,255,255,.04);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn-line:hover{box-shadow:inset 0 0 0 2px var(--cyan);color:var(--cyan)}
+.btn-sm{min-height:44px;padding:0 18px;font-size:.92rem}
+@media (max-width:900px){.links{display:none}}
+
+.hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px;min-height:calc(100vh - 110px);padding:40px 0 30px}
+.kicker{display:inline-flex;align-items:center;gap:10px;background:rgba(34,225,255,.1);color:var(--cyan);border-radius:999px;padding:6px 16px 6px 12px;font-weight:500;font-size:.92rem;margin-bottom:22px}
+.kicker i{width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.3}}
+.hero h1{font-size:clamp(2.6rem,6vw,5.2rem)}
+.hero h1 .l{display:block}
+.hero h1 .l2{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.hero p.sub{font-size:1.15rem;color:var(--mute);max-width:44ch;margin:22px 0 32px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hud{display:flex;flex-wrap:wrap;gap:34px;margin-top:44px}
+.hud div{border-inline-start:3px solid var(--red);padding-inline-start:14px}
+.hud div:nth-child(2){border-color:var(--cyan)}.hud div:nth-child(3){border-color:var(--gold)}
+.hud b{display:block;font-family:"Changa";font-size:1.9rem;line-height:1.1}
+.hud span{color:var(--mute);font-size:.9rem}
+.stage{position:relative;aspect-ratio:1/1;max-width:600px;width:100%;justify-self:center}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.web path{stroke:rgba(169,161,214,.28);stroke-width:1.2;fill:none}
+.pad{filter:drop-shadow(0 40px 60px rgba(0,0,0,.6))}
+.thread{stroke:rgba(255,255,255,.55);stroke-width:1.5}
+.ring{fill:none;stroke-width:2}
+@media (max-width:900px){.hero{grid-template-columns:1fr;min-height:0;padding-top:24px}.stage{max-width:420px;order:-1;margin-bottom:-30px}.hud{gap:20px}.hud b{font-size:1.45rem}}
+
+.mwrap{overflow:hidden;padding:50px 0 20px;margin-top:10px}
+.marq{background:var(--red);transform:rotate(-2deg);margin:0 -40px;overflow:hidden;box-shadow:0 20px 50px -20px rgba(255,46,77,.6)}
+.marq .track{display:flex;width:max-content;animation:mq 30s linear infinite}
+.marq span{font-family:"Changa";font-weight:800;font-size:clamp(1.4rem,3vw,2.2rem);padding:14px 26px;white-space:nowrap;display:flex;align-items:center;gap:26px}
+.marq span::after{content:"";width:14px;height:14px;background:var(--bg);transform:rotate(45deg)}
+@keyframes mq{to{transform:translateX(50%)}}
+
+section{padding:110px 0 0}
+.head{display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.head h2{font-size:clamp(2.3rem,5vw,3.8rem)}
+.head p{color:var(--mute);max-width:42ch;font-size:1.05rem}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.tab{min-height:46px;padding:0 20px;border-radius:12px;border:0;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line);font:inherit;font-weight:500;color:var(--mute);cursor:pointer;transition:background-color .15s,color .15s}
+.tab:hover{color:var(--ink)}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--bg);box-shadow:none}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.item{position:relative;border-radius:var(--r);background:linear-gradient(180deg,var(--bg2),#170F3A);box-shadow:inset 0 0 0 1px var(--line);padding:10px;display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease}
+.item:hover{transform:translateY(-6px);box-shadow:inset 0 0 0 1px var(--c),0 24px 50px -24px var(--c)}
+.pic{position:relative;aspect-ratio:1/1;border-radius:12px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 60%,color-mix(in srgb,var(--c) 40%,transparent),transparent 70%),#1A1140}
+.pic svg{width:68%;height:auto;filter:drop-shadow(0 18px 20px rgba(0,0,0,.5));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.item:hover .pic svg{transform:scale(1.07) rotate(-3deg)}
+.tag{position:absolute;top:10px;inset-inline-start:10px;border-radius:8px;padding:2px 10px;font-size:.78rem;font-weight:700;background:var(--ink);color:var(--bg)}
+.tag.used{background:var(--gold)}
+.tag.hot{background:var(--red);color:#fff}
+.item .body{padding:14px 6px 6px;display:flex;flex-direction:column;gap:2px;flex:1}
+.item h3{font-family:"Readex Pro";font-weight:500;font-size:1rem;line-height:1.45}
+.item .plat{color:var(--mute);font-size:.82rem}
+.item .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:12px}
+.price{font-family:"Changa";font-weight:800;font-size:1.5rem;line-height:1;white-space:nowrap}
+.price small{font-family:"Readex Pro";font-weight:400;color:var(--mute);font-size:.8rem}
+.ask{min-height:40px;padding:0 14px;border-radius:10px;background:rgba(255,255,255,.07);display:inline-flex;align-items:center;text-decoration:none;font-size:.86rem;font-weight:500;transition:background-color .15s}
+.ask:hover{background:var(--red)}
+.note{color:var(--mute);font-size:.85rem;margin-top:16px}
+@media (max-width:720px){.item .row{flex-direction:column;align-items:stretch}.ask{justify-content:center}.price{font-size:1.25rem}}
+
+.trade{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;background:linear-gradient(135deg,var(--bg2),var(--bg3));border-radius:28px;padding:40px;box-shadow:inset 0 0 0 1px var(--line);position:relative;overflow:hidden;isolation:isolate}
+.trade::before{content:"";position:absolute;inset-inline-start:-120px;top:-140px;width:380px;height:380px;border-radius:50%;z-index:-1;background:radial-gradient(circle,rgba(34,225,255,.25),transparent 65%)}
+@media (max-width:900px){.trade{grid-template-columns:1fr;padding:24px}}
+.q{font-weight:700;margin:22px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:12px;border:0;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font:inherit;cursor:pointer;transition:background-color .15s,box-shadow .15s,color .15s}
+.chip:hover{box-shadow:inset 0 0 0 1px var(--cyan)}
+.chip[aria-pressed="true"]{background:var(--cyan);color:var(--bg);box-shadow:none;font-weight:700}
+.score{border-radius:22px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);padding:30px;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:6px;min-height:300px}
+.score .lbl{color:var(--mute)}
+.score .val{font-family:"Changa";font-weight:800;font-size:clamp(3rem,6.4vw,4.6rem);line-height:1.05;color:var(--cyan);text-shadow:0 0 40px rgba(34,225,255,.5);white-space:nowrap}
+.score .val small{font-size:.35em;color:var(--ink);text-shadow:none}
+.score .fine{color:var(--mute);font-size:.85rem;margin-bottom:18px}
+.score .empty{color:var(--mute);font-size:1.05rem}
+
+.rep{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px}
+@media (max-width:900px){.rep{grid-template-columns:1fr}}
+.fixes{list-style:none;padding:0;display:grid;gap:10px;align-content:start}
+.fixes li{display:flex;align-items:center;gap:16px;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line);border-radius:16px;padding:16px 18px}
+.fixes .ic{flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:rgba(255,46,77,.14);color:var(--red)}
+.fixes .ic svg{width:26px;height:26px}
+.fixes b{display:block}
+.fixes span{color:var(--mute);font-size:.88rem}
+.fixes .from{margin-inline-start:auto;text-align:center;font-family:"Changa";font-weight:800;font-size:1.3rem;line-height:1.1;white-space:nowrap;color:var(--ink)}
+.fixes .from small{display:block;font-family:"Readex Pro";font-weight:400;font-size:.75rem;color:var(--mute)}
+.panel{background:var(--ink);color:var(--bg);border-radius:28px;padding:34px}
+.panel h3{font-size:2rem;margin-bottom:6px}
+.panel > p{color:#5C5590;margin-bottom:8px}
+label{display:block;font-size:.9rem;font-weight:500;margin:16px 0 6px}
+input,select,textarea{width:100%;min-height:50px;border-radius:12px;border:2px solid #DDD8F3;background:#fff;color:var(--bg);font:inherit;font-size:16px;padding:10px 14px;transition:border-color .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red)}
+textarea{min-height:90px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.panel .btn{width:100%;margin-top:22px}
+.err{color:var(--red);font-size:.88rem;min-height:1.3em;margin-top:8px;font-weight:500}
+
+.trk{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center;background:var(--bg2);border-radius:28px;padding:40px;box-shadow:inset 0 0 0 1px var(--line)}
+@media (max-width:900px){.trk{grid-template-columns:1fr;padding:24px;gap:24px}}
+.trk form{display:flex;gap:10px;margin-top:18px}
+.trk input{direction:ltr;text-align:right;background:var(--bg);color:var(--ink);border-color:var(--line);font-family:"Changa";font-weight:700;letter-spacing:1px}
+.trk input:focus{border-color:var(--cyan)}
+.trk .btn{flex:none}
+.hint{font-size:.88rem;color:var(--mute);margin-top:12px}
+.hint button{background:none;border:0;color:var(--cyan);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;padding:8px 4px}
+.lvl{background:var(--bg);border-radius:20px;padding:28px;box-shadow:inset 0 0 0 1px var(--line);min-height:230px}
+.lvl .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.lvl .top h3{font-size:1.6rem}
+.lvl .top bdi{color:var(--mute);font-family:"Changa";font-weight:700}
+.bar{height:16px;border-radius:99px;background:#24195A;overflow:hidden;position:relative}
+.bar i{position:absolute;inset-block:0;inset-inline-start:0;width:0;border-radius:99px;background:linear-gradient(270deg,var(--red),var(--gold));transition:width 1.1s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 20px rgba(255,46,77,.6)}
+.stg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.stg div{font-size:.85rem;color:var(--mute);padding-top:10px;border-top:3px solid #24195A}
+.stg div b{display:block;font-size:.95rem}
+.stg .done{color:var(--ink);border-color:var(--red)}
+.stg .now{color:var(--gold);border-color:var(--gold)}
+.lvl .msg{margin-top:20px;font-weight:500}
+.lvl .idle{color:var(--mute);display:grid;place-items:center;text-align:center;min-height:170px}
+@media (max-width:560px){.stg{grid-template-columns:1fr 1fr}}
+
+.visit{display:grid;grid-template-columns:1.2fr .8fr;gap:22px}
+@media (max-width:900px){.visit{grid-template-columns:1fr}}
+.map{position:relative;display:block;border-radius:28px;overflow:hidden;min-height:340px;text-decoration:none;box-shadow:inset 0 0 0 1px var(--line)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map span{position:absolute;bottom:18px;inset-inline-start:18px;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 16px;font-weight:700}
+.info{background:var(--bg2);border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:18px;box-shadow:inset 0 0 0 1px var(--line)}
+.info dt{color:var(--mute);font-size:.88rem}
+.info dd{font-weight:700;font-size:1.1rem}
+.stars{color:var(--gold);letter-spacing:2px}
+
+footer{margin-top:120px;border-top:1px solid var(--line);padding:34px 0;color:var(--mute);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer a{color:var(--ink)}
+
+.fab{position:fixed;inset-inline-start:20px;bottom:20px;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.7);z-index:30;transition:transform .15s}
+.fab:active{transform:scale(.96)}
+.fab svg{width:32px;height:32px}
+
+.js .rv{opacity:0;transform:translateY(30px)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<div class="demo">نسخة تجريبية مجانية من T Tecks لمحل Spider For Games. الأسعار والرسومات للتجربة فقط.</div>
+
+<header>
+  <nav class="wrap" aria-label="القائمة">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#1C1245" stroke="#3A2C7A"/><g stroke="#FF2E4D" stroke-width="3" stroke-linecap="round" fill="none"><path d="M24 27l-10-8M24 33H11M24 39l-10 8M40 27l10-8M40 33h13M40 39l10 8"/></g><ellipse cx="32" cy="35" rx="9" ry="11" fill="#FF2E4D"/><circle cx="32" cy="22" r="6" fill="#FF2E4D"/><circle cx="29.5" cy="21" r="1.5" fill="#fff"/><circle cx="34.5" cy="21" r="1.5" fill="#fff"/></svg>
+      Spider For Games
+    </a>
+    <div class="links"><a href="#shop">المحل</a><a href="#trade">بيع جهازك</a><a href="#repair">التصليح</a><a href="#track">تابع جهازك</a><a href="#visit">موقعنا</a></div>
+    <a class="btn btn-red btn-sm" href="https://wa.me/962770828081" target="_blank" rel="noopener">راسلنا</a>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <span class="kicker h-in"><i></i>عمّان، شارع جواد خطاط</span>
+      <h1><span class="l h-in">بتدوّر على جهاز؟</span><span class="l l2 h-in">عِنّا.</span><span class="l h-in">خِرب؟ بنصلحه.</span></h1>
+      <p class="sub h-in">بلايستيشن وإكس بوكس ونينتندو، جديد ومستعمل. بنشتري جهازك القديم بسعر محترم، وبنصلّح الأجهزة والأيادي وإنت بتتابع من تلفونك.</p>
+      <div class="ctas h-in">
+        <a class="btn btn-red" href="#shop">شوف الأجهزة والأسعار</a>
+        <a class="btn btn-line" href="#trade">كم بيسوى جهازك؟</a>
+      </div>
+      <div class="hud h-in">
+        <div><b class="num">4.4 <span class="stars" aria-hidden="true">★</span></b><span>تقييم جوجل</span></div>
+        <div><b>بيع وشراء</b><span>جديد ومستعمل</span></div>
+        <div><b>تصليح</b><span>أجهزة وأيادي</span></div>
+      </div>
+    </div>
+
+    <div class="stage" aria-hidden="true">
+      <svg viewBox="0 0 600 600">
+        <defs>
+          <linearGradient id="g-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1FF"/><stop offset="1" stop-color="#B9B2E6"/></linearGradient>
+          <linearGradient id="g-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A1F63"/><stop offset="1" stop-color="#120B2E"/></linearGradient>
+          <radialGradient id="g-glow"><stop offset="0" stop-color="#FF2E4D" stop-opacity=".55"/><stop offset="1" stop-color="#FF2E4D" stop-opacity="0"/></radialGradient>
+        </defs>
+        <g class="web">
+          <path d="M300 300L0 0M300 300L300 -20M300 300L600 0M300 300L620 300M300 300L600 600M300 300L300 620M300 300L0 600M300 300L-20 300"/>
+          <path d="M240 240Q300 222 360 240Q378 300 360 360Q300 378 240 360Q222 300 240 240Z"/>
+          <path d="M180 180Q300 146 420 180Q454 300 420 420Q300 454 180 420Q146 300 180 180Z"/>
+          <path d="M115 115Q300 66 485 115Q534 300 485 485Q300 534 115 485Q66 300 115 115Z"/>
+          <path d="M50 50Q300 -12 550 50Q612 300 550 550Q300 612 50 550Q-12 300 50 50Z"/>
+        </g>
+        <circle cx="300" cy="330" r="240" fill="url(#g-glow)"/>
+        <circle class="ring" cx="300" cy="330" r="200" stroke="#22E1FF" stroke-opacity=".35" stroke-dasharray="6 14"/>
+        <circle class="ring r2" cx="300" cy="330" r="245" stroke="#FF2E4D" stroke-opacity=".3" stroke-dasharray="2 10"/>
+        <g class="pad">
+          <path d="M150 260C160 228 190 214 222 214H378C410 214 440 228 450 260L492 410C504 456 460 482 428 452L380 404H220L172 452C140 482 96 456 108 410Z" fill="url(#g-body)"/>
+          <path d="M222 214H378C398 214 414 220 424 230L410 300H190L176 230C186 220 202 214 222 214Z" fill="url(#g-dark)"/>
+          <rect x="262" y="232" width="76" height="46" rx="10" fill="#120B2E" stroke="#3A2C7A"/>
+          <path class="led" d="M240 300H360" stroke="#22E1FF" stroke-width="5" stroke-linecap="round"/>
+          <g fill="#120B2E"><rect x="174" y="316" width="22" height="66" rx="6"/><rect x="152" y="338" width="66" height="22" rx="6"/></g>
+          <circle cx="430" cy="318" r="13" fill="#22E1FF"/><circle cx="458" cy="346" r="13" fill="#FF2E4D"/><circle cx="402" cy="346" r="13" fill="#FFC93C"/><circle cx="430" cy="374" r="13" fill="#7CF29A"/>
+          <circle cx="250" cy="388" r="28" fill="#120B2E"/><circle cx="250" cy="388" r="16" fill="#2A1F63"/>
+          <circle cx="350" cy="388" r="28" fill="#120B2E"/><circle cx="350" cy="388" r="16" fill="#2A1F63"/>
+        </g>
+        <g class="spider">
+          <line class="thread" x1="470" y1="-60" x2="470" y2="150"/>
+          <g transform="translate(470 172)">
+            <g stroke="#FF2E4D" stroke-width="5" stroke-linecap="round" fill="none"><path d="M-14 -6l-22-18M-15 4h-28M-14 14l-22 18M14 -6l22-18M15 4h28M14 14l22 18"/></g>
+            <ellipse cx="0" cy="6" rx="17" ry="21" fill="#FF2E4D"/>
+            <circle cx="0" cy="-18" r="12" fill="#FF2E4D"/>
+            <circle cx="-5" cy="-20" r="3" fill="#fff"/><circle cx="5" cy="-20" r="3" fill="#fff"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="mwrap" aria-hidden="true"><div class="marq"><div class="track" id="mq"></div></div></div>
+
+  <section id="shop" class="wrap" aria-labelledby="shop-h">
+    <div class="head rv">
+      <h2 id="shop-h">شو في عالرفوف</h2>
+      <p>اختار القسم، وإذا عجبك إشي اسأل عنه عالواتساب بكبسة.</p>
+    </div>
+    <div class="tabs rv" role="group" aria-label="الأقسام">
+      <button class="tab" aria-pressed="true" data-f="all">الكل</button>
+      <button class="tab" aria-pressed="false" data-f="ps">بلايستيشن</button>
+      <button class="tab" aria-pressed="false" data-f="xbox">إكس بوكس</button>
+      <button class="tab" aria-pressed="false" data-f="nin">نينتندو</button>
+      <button class="tab" aria-pressed="false" data-f="games">ألعاب</button>
+      <button class="tab" aria-pressed="false" data-f="acc">أيادي وإكسسوارات</button>
+      <button class="tab" aria-pressed="false" data-f="used">مستعمل</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="note">الأسعار والرسومات هون للتجربة. بالموقع الحقيقي بتحط صورك وأسعارك وبتغيّرها من لوحة التحكم.</p>
+  </section>
+
+  <section id="trade" class="wrap" aria-labelledby="trade-h">
+    <div class="trade rv">
+      <div>
+        <h2 id="trade-h" style="font-size:clamp(2.2rem,4.6vw,3.4rem);margin-bottom:8px">كم بيسوى جهازك؟</h2>
+        <p style="color:var(--mute);margin-bottom:6px">ثلاث كبسات وبتعرف السعر التقريبي، وبعدها ابعتلنا عالواتساب.</p>
+        <p class="q">شو الجهاز؟</p>
+        <div class="chips" data-g="dev"></div>
+        <p class="q">حالته؟</p>
+        <div class="chips" data-g="cond"></div>
+        <p class="q">الكرتونة والأغراض؟</p>
+        <div class="chips" data-g="box"></div>
+      </div>
+      <div class="score" aria-live="polite">
+        <div id="sc-empty" class="empty">اختار الجهاز وحالته وبيطلعلك السعر هون.</div>
+        <div id="sc-full" hidden>
+          <div class="lbl">بنشتريه منك تقريباً بـ</div>
+          <div class="val num"><span dir="ltr"><span id="lo">0</span>–<span id="hi">0</span></span> <small>دينار</small></div>
+          <div class="fine">السعر النهائي بعد ما نفحص الجهاز بالمحل.</div>
+          <a class="btn btn-red" id="sell-wa" href="#" target="_blank" rel="noopener">ابعت التفاصيل عالواتساب</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="repair" class="wrap" aria-labelledby="rep-h">
+    <div class="head rv"><h2 id="rep-h">جهازك خِرب؟</h2><p>أكثر الأعطال اللي بتيجينا، وسعر التصليح بيبلّش من:</p></div>
+    <div class="rep">
+      <ul class="fixes rv" id="fixes"></ul>
+      <div class="panel rv">
+        <h3>احجز تصليح</h3>
+        <p>احكيلنا شو المشكلة، وبنعطيك رقم تصليح تتابع فيه جهازك من هون.</p>
+        <form id="rform" novalidate>
+          <div class="two">
+            <div><label for="r-dev">الجهاز</label>
+              <select id="r-dev" name="dev"><option value="">اختار</option><option>PS5</option><option>PS4</option><option>Xbox</option><option>Switch</option><option>يد تحكم</option></select></div>
+            <div><label for="r-issue">المشكلة</label>
+              <select id="r-issue" name="issue"></select></div>
+          </div>
+          <label for="r-note">تفاصيل (اختياري)</label>
+          <textarea id="r-note" name="note" placeholder="مثلاً: بطفي بعد ربع ساعة لعب"></textarea>
+          <label for="r-name">اسمك</label>
+          <input id="r-name" name="name" autocomplete="name">
+          <p class="err" aria-live="polite"></p>
+          <a class="btn btn-red" id="rep-wa" href="#" target="_blank" rel="noopener">احجز عالواتساب</a>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="track" class="wrap" aria-labelledby="trk-h">
+    <div class="trk rv">
+      <div>
+        <h2 id="trk-h" style="font-size:clamp(2.2rem,4.4vw,3.2rem)">وين صار جهازي؟</h2>
+        <p style="color:var(--mute);margin-top:8px">اكتب رقم التصليح اللي أخذته من المحل.</p>
+        <form id="tform" novalidate>
+          <label for="t-code" class="sr">رقم التصليح</label>
+          <input id="t-code" placeholder="SP-1024" autocomplete="off" spellcheck="false">
+          <button class="btn btn-red" type="submit">تابع</button>
+        </form>
+        <p class="hint">للتجربة: <button type="button" data-c="SP-1024">SP-1024</button> أو <button type="button" data-c="SP-1031">SP-1031</button></p>
+      </div>
+      <div class="lvl" aria-live="polite" id="lvl"><div class="idle">اكتب رقم التصليح وبتشوف جهازك وين وصل.</div></div>
+    </div>
+  </section>
+
+  <section id="visit" class="wrap" aria-labelledby="visit-h">
+    <div class="head rv"><h2 id="visit-h">تعال زورنا</h2></div>
+    <div class="visit rv">
+      <a class="map" href="https://www.google.com/maps/place/Spider+for+games/data=!4m7!3m6!1s0x151b5fdd864ac1d7:0x55cc1042a30c93d1!8m2!3d31.9455706!4d35.9324793" target="_blank" rel="noopener" aria-label="افتح موقع المحل على جوجل ماب">
+        <svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="600" height="340" fill="#1C1245"/>
+          <g stroke="#271A5C" stroke-width="20" fill="none" stroke-linecap="round"><path d="M-20 250L620 150"/><path d="M180 -20L250 360"/><path d="M420 -20L460 360"/></g>
+          <g stroke="#2E2170" stroke-width="7" fill="none"><path d="M-20 80L620 50"/><path d="M60 360L120 -20"/><path d="M540 360L560 -20"/></g>
+          <circle cx="320" cy="190" r="70" fill="#FF2E4D" opacity=".12"/><circle cx="320" cy="190" r="38" fill="#FF2E4D" opacity=".2"/>
+          <path d="M320 205c-18-24-30-40-30-56a30 30 0 0 1 60 0c0 16-12 32-30 56z" fill="#FF2E4D"/><circle cx="320" cy="148" r="11" fill="#fff"/>
+        </svg>
+        <span>افتح الطريق على جوجل ماب</span>
+      </a>
+      <dl class="info">
+        <div><dt>العنوان</dt><dd>عمّان، شارع جواد خطاط 8، مجمع رقم 8</dd></div>
+        <div><dt>واتساب وتلفون</dt><dd class="num"><bdi>077 082 8081</bdi></dd></div>
+        <div><dt>تقييم جوجل</dt><dd><span class="stars" aria-hidden="true">★★★★☆</span> <span class="num">4.4</span></dd></div>
+        <a class="btn btn-red" href="https://wa.me/962770828081" target="_blank" rel="noopener">راسلنا عالواتساب</a>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Spider For Games، عمّان</span>
+    <span>تصميم وتطوير <a href="https://wa.me/962795710051" target="_blank" rel="noopener">T Tecks</a></span>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/962770828081" target="_blank" rel="noopener" aria-label="راسلنا عالواتساب">
+  <svg viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.7c-.3-.6.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.7 14.7 0 0 0 5.7 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.4z"/></svg>
+</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+const WA="962770828081";
+const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const G=window.gsap&&!reduce;
+
+const words=["PS5","إكس بوكس","نينتندو سويتش","أيادي تحكم","ألعاب جديدة","بيع وشراء","تصليح"];
+const one=words.map(w=>`<span>${w}</span>`).join("");
+$('#mq').innerHTML=one+one+one+one;
+
+const art={
+ console:c=>`<svg viewBox="0 0 120 120"><path d="M38 14h34c6 0 9 4 9 9v74c0 5-3 9-9 9H38c-6 0-9-4-9-9V23c0-5 3-9 9-9z" fill="#F4F1FF"/><path d="M50 14h10v92H50z" fill="#120B2E"/><path d="M81 26c8 2 12 8 12 16v52c0 8-4 12-12 13z" fill="#D9D4F5"/><rect x="40" y="96" width="30" height="3" rx="1.5" fill="${c}"/></svg>`,
+ box:c=>`<svg viewBox="0 0 120 120"><rect x="22" y="22" width="76" height="80" rx="10" fill="#241A55" stroke="#4A3C9A" stroke-width="2"/><circle cx="60" cy="44" r="13" fill="#120B2E"/><circle cx="60" cy="44" r="6" fill="${c}"/><rect x="34" y="86" width="20" height="4" rx="2" fill="#4A3C9A"/><rect x="22" y="22" width="76" height="8" rx="4" fill="${c}" opacity=".7"/></svg>`,
+ pad:c=>`<svg viewBox="0 0 120 120"><path d="M30 40c3-8 9-11 16-11h28c7 0 13 3 16 11l9 31c3 10-7 16-14 9l-9-9H44l-9 9c-7 7-17 1-14-9z" fill="#F4F1FF"/><path d="M46 29h28c4 0 7 1 9 3l-3 15H40l-3-15c2-2 5-3 9-3z" fill="#120B2E"/><g fill="#120B2E"><rect x="36" y="51" width="6" height="18" rx="2"/><rect x="30" y="57" width="18" height="6" rx="2"/></g><circle cx="80" cy="54" r="4" fill="${c}"/><circle cx="87" cy="61" r="4" fill="#FF2E4D"/><circle cx="73" cy="61" r="4" fill="#FFC93C"/><circle cx="80" cy="68" r="4" fill="#7CF29A"/><circle cx="50" cy="74" r="7" fill="#120B2E"/><circle cx="70" cy="74" r="7" fill="#120B2E"/></svg>`,
+ hand:c=>`<svg viewBox="0 0 120 120"><rect x="8" y="36" width="20" height="48" rx="10" fill="${c}"/><rect x="92" y="36" width="20" height="48" rx="10" fill="#FF2E4D"/><rect x="28" y="36" width="64" height="48" rx="4" fill="#F4F1FF"/><rect x="33" y="41" width="54" height="38" rx="3" fill="#120B2E"/><circle cx="18" cy="50" r="4" fill="#120B2E"/><circle cx="102" cy="68" r="4" fill="#120B2E"/></svg>`,
+ disc:c=>`<svg viewBox="0 0 120 120"><rect x="30" y="12" width="60" height="96" rx="6" fill="#F4F1FF"/><rect x="30" y="12" width="60" height="14" rx="6" fill="${c}"/><rect x="36" y="32" width="48" height="58" rx="3" fill="#120B2E"/><path d="M44 80l12-20 8 12 6-8 10 16z" fill="${c}" opacity=".8"/><circle cx="70" cy="46" r="6" fill="#FFC93C"/></svg>`,
+ head:c=>`<svg viewBox="0 0 120 120"><path d="M24 66a36 36 0 0 1 72 0" fill="none" stroke="#F4F1FF" stroke-width="9" stroke-linecap="round"/><rect x="14" y="60" width="24" height="36" rx="11" fill="#F4F1FF"/><rect x="82" y="60" width="24" height="36" rx="11" fill="#F4F1FF"/><rect x="20" y="68" width="12" height="20" rx="6" fill="${c}"/><rect x="88" y="68" width="12" height="20" rx="6" fill="${c}"/></svg>`
+};
+const items=[
+ {n:"PlayStation 5 Slim",s:"نسخة الديسك، 1 تيرا",p:420,f:"ps",a:"console",c:"#22E1FF",t:"hot"},
+ {n:"PlayStation 5 مستعمل نظيف",s:"مفحوص، مع يد",p:310,f:"ps used",a:"console",c:"#22E1FF",t:"used"},
+ {n:"يد DualSense أصلية",s:"ألوان متعددة",p:58,f:"acc ps",a:"pad",c:"#22E1FF"},
+ {n:"Xbox Series S",s:"512 جيجا",p:265,f:"xbox",a:"box",c:"#7CF29A"},
+ {n:"Xbox Series X",s:"1 تيرا، ديسك",p:420,f:"xbox",a:"box",c:"#7CF29A"},
+ {n:"Nintendo Switch OLED",s:"مع لعبة هدية",p:285,f:"nin",a:"hand",c:"#22E1FF",t:"hot"},
+ {n:"Switch Lite مستعمل",s:"بحالة الوكالة",p:120,f:"nin used",a:"hand",c:"#FFC93C",t:"used"},
+ {n:"EA FC 26",s:"PS5",p:45,f:"games ps",a:"disc",c:"#7CF29A"},
+ {n:"GTA V",s:"PS5 و PS4",p:25,f:"games ps",a:"disc",c:"#FFC93C"},
+ {n:"Mario Kart 8 Deluxe",s:"Switch",p:48,f:"games nin",a:"disc",c:"#FF2E4D"},
+ {n:"سماعة ألعاب مع مايك",s:"لكل الأجهزة",p:30,f:"acc",a:"head",c:"#FF2E4D"},
+ {n:"يد Xbox مستعملة",s:"مفحوصة",p:28,f:"acc xbox used",a:"pad",c:"#7CF29A",t:"used"}
+];
+const tagTxt={hot:"الأكثر طلباً",used:"مستعمل"};
+const grid=$('#grid');
+function render(f,anim){
+  grid.innerHTML=items.filter(x=>f==="all"||x.f.split(" ").includes(f)).map(x=>`
+  <article class="item" style="--c:${x.c}">
+    <div class="pic">${x.t?`<span class="tag ${x.t}">${tagTxt[x.t]}</span>`:""}${art[x.a](x.c)}</div>
+    <div class="body"><h3>${x.n}</h3><span class="plat">${x.s}</span>
+      <div class="row"><span class="price num">${x.p} <small>دينار</small></span>
+      <a class="ask" target="_blank" rel="noopener" href="${wa(`مرحبا، بسأل عن ${x.n} (${x.s}) بسعر ${x.p} دينار، متوفر؟`)}">اسأل عنه</a></div>
+    </div></article>`).join("");
+  if(G&&anim) gsap.from('#grid .item',{y:24,opacity:0,duration:.45,stagger:.05,ease:"power2.out"});
+}
+render("all");
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-pressed',t===b));render(b.dataset.f,true);
+}));
+
+const T={
+ dev:[["PS5",260],["PS5 Slim",300],["PS4 Pro",110],["PS4",80],["Xbox Series X",240],["Xbox Series S",140],["Switch OLED",170],["Switch",120],["يد تحكم",22]],
+ cond:[["ممتاز",1],["منيح",.85],["فيه مشكلة",.55]],
+ box:[["كامل مع الكرتونة",1.06],["بدون كرتونة",1]]
+};
+const sel={dev:null,cond:null,box:1};
+document.querySelectorAll('.chips').forEach(g=>{
+  const k=g.dataset.g;
+  g.innerHTML=T[k].map((o,i)=>`<button type="button" class="chip" aria-pressed="${sel[k]===i}" data-i="${i}">${o[0]}</button>`).join("");
+  g.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+    sel[k]=+b.dataset.i;g.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));calc();});
+});
+const shown={lo:0,hi:0};
+function calc(){
+  if(sel.dev===null||sel.cond===null)return;
+  const base=T.dev[sel.dev][1]*T.cond[sel.cond][1]*T.box[sel.box][1];
+  const lo=Math.round(base*.94/5)*5, hi=Math.round(base*1.06/5)*5;
+  $('#sc-empty').hidden=true;$('#sc-full').hidden=false;
+  const put=()=>{$('#lo').textContent=Math.round(shown.lo);$('#hi').textContent=Math.round(shown.hi)};
+  if(G) gsap.to(shown,{lo,hi,duration:.8,ease:"power3.out",onUpdate:put}); else {shown.lo=lo;shown.hi=hi;put()}
+  $('#sell-wa').href=wa(`مرحبا، بدي أبيع جهاز:\n• الجهاز: ${T.dev[sel.dev][0]}\n• الحالة: ${T.cond[sel.cond][0]}\n• ${T.box[sel.box][0]}\nالسعر التقريبي من الموقع: ${lo} إلى ${hi} دينار`);
+}
+
+const ico={
+ stick:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="14" r="6"/><circle cx="12" cy="14" r="2"/><path d="M12 8V3M9 5l3-2 3 2"/></svg>',
+ hdmi:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8h18v5l-3 3H6l-3-3z"/><path d="M8 11h8"/></svg>',
+ heat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-2 1-4 2-5 0 2 1 3 2 3 0-3 0-5 1-8z"/></svg>',
+ disc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg>',
+ bolt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>'
+};
+const fixes=[
+ ["stick","اليد بتعلّق (Drift)","تبديل الأنالوج وتنظيف",15],
+ ["hdmi","ما في صورة","تبديل منفذ HDMI",35],
+ ["heat","بسخن أو بطفي","تنظيف كامل ومعجون حراري",20],
+ ["disc","ما بقرا الديسك","فحص وتصليح القارئ",30],
+ ["bolt","ما بشحن","منفذ الشحن والبطارية",12]
+];
+$('#fixes').innerHTML=fixes.map(f=>`<li><span class="ic">${ico[f[0]]}</span><div><b>${f[1]}</b><span>${f[2]}</span></div><span class="from num">${f[3]}<small>دينار</small></span></li>`).join("");
+$('#r-issue').innerHTML=fixes.map(f=>`<option>${f[1]}</option>`).join("")+"<option>إشي ثاني</option>";
+const rf=$('#rform'),ra=$('#rep-wa'),rerr=rf.querySelector('.err');
+const rmsg=()=>{const d=Object.fromEntries(new FormData(rf));return{d,t:`مرحبا، بدي أحجز تصليح:\n• الجهاز: ${d.dev}\n• المشكلة: ${d.issue}${d.note?`\n• تفاصيل: ${d.note}`:""}\nالاسم: ${d.name}`}};
+const rsync=()=>{ra.href=wa(rmsg().t)};
+rf.addEventListener('input',rsync);rf.addEventListener('change',rsync);rsync();
+rf.addEventListener('submit',e=>e.preventDefault());
+ra.addEventListener('click',e=>{const{d}=rmsg();
+  if(!d.dev){e.preventDefault();rerr.textContent="اختار نوع الجهاز.";return}
+  if(!d.name.trim()){e.preventDefault();rerr.textContent="اكتب اسمك عشان نعرف مين بنرد عليه.";return}
+  rerr.textContent="";});
+
+const jobs={"SP-1024":{d:"PS5، تبديل منفذ HDMI",s:3,m:"الفني شغّال عليه هلأ، بنبعتلك رسالة أول ما يجهز."},
+            "SP-1031":{d:"يد DualSense، Drift",s:4,m:"جهازك جاهز! تعال خذه من المحل."}};
+const stages=["استلمناه","الفحص","التصليح","جاهز"];
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function track(code){
+  code=code.trim().toUpperCase();const j=jobs[code],box=$('#lvl');
+  if(!j){box.innerHTML=`<div class="idle">${code?`ما لقينا رقم <bdi>${esc(code)}</bdi>. تأكد من الرقم أو راسلنا عالواتساب.`:"اكتب رقم التصليح وبتشوف جهازك وين وصل."}</div>`;return}
+  box.innerHTML=`<div class="top"><h3>${j.d}</h3><bdi>${code}</bdi></div>
+    <div class="bar"><i></i></div>
+    <div class="stg">${stages.map((s,i)=>`<div class="${i+1<j.s?"done":i+1===j.s?"now":""}"><b>${s}</b>${i+1<j.s?"تم":i+1===j.s?"هلأ":"بعدين"}</div>`).join("")}</div>
+    <p class="msg">${j.m}</p>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{box.querySelector('.bar i').style.width=(j.s/4*100)+"%"}));
+}
+$('#tform').addEventListener('submit',e=>{e.preventDefault();track($('#t-code').value)});
+document.querySelectorAll('.hint button').forEach(b=>b.addEventListener('click',()=>{$('#t-code').value=b.dataset.c;track(b.dataset.c)}));
+
+if(G){
+  gsap.registerPlugin(ScrollTrigger);
+  const tl=gsap.timeline({defaults:{ease:"power3.out"}});
+  tl.from('.web path',{strokeDasharray:1700,strokeDashoffset:1700,duration:1.6,stagger:.08},0)
+    .from('.pad',{y:80,opacity:0,scale:.85,svgOrigin:"300 330",duration:1},.2)
+    .from('.spider',{y:-260,duration:1.3,ease:"bounce.out"},.5)
+    .from('.h-in',{y:40,opacity:0,duration:.8,stagger:.09},.15);
+  gsap.to('.spider',{y:18,duration:2,yoyo:true,repeat:-1,ease:"sine.inOut",delay:2});
+  gsap.to('.ring',{rotation:360,svgOrigin:"300 330",duration:40,repeat:-1,ease:"none"});
+  gsap.to('.r2',{rotation:-360,svgOrigin:"300 330",duration:60,repeat:-1,ease:"none"});
+  gsap.to('.led',{opacity:.35,duration:.9,yoyo:true,repeat:-1});
+  addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+    gsap.to('.pad',{x:x*-26,y:y*-16,rotation:x*-6,svgOrigin:"300 330",duration:.8,overwrite:"auto"});
+    gsap.to('.web',{x:x*14,y:y*14,duration:1,overwrite:"auto"});});
+  gsap.utils.toArray('.rv').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:.8,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%"}}));
+}else{document.querySelectorAll('.rv').forEach(el=>{el.style.opacity=1;el.style.transform="none"})}
+}
+</script>
+</body>
+</html>
